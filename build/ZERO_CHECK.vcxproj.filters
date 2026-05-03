@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="D:\repoList\Pet-development\build\CMakeFiles\d043460dc03fc45b7ad837ca3ba47a67\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{B0B5F6C9-0927-3B96-BFA3-6EA7BA9D36B0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

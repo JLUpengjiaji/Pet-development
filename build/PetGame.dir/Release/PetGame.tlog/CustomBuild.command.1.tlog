@@ -1,0 +1,10 @@
+^D:\REPOLIST\PET-DEVELOPMENT\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/repoList/Pet-development -BD:/repoList/Pet-development/build --check-stamp-file D:/repoList/Pet-development/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
