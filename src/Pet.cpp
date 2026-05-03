@@ -1,3 +1,7 @@
+#if _MSC_VER
+#pragma execution_character_set("utf-8")
+#endif
+
 #include "Pet.h"
 #include <QFile>
 #include <QJsonDocument>
@@ -6,7 +10,7 @@
 
 Pet::Pet(QObject *parent)
     : QObject(parent)
-    , m_name("")
+    , m_name(QStringLiteral(""))
     , m_type(PetType::Cat)
     , m_level(1)
     , m_hunger(80)
@@ -50,13 +54,13 @@ QString Pet::getTypeString() const
 {
     switch (m_type) {
     case PetType::Cat:
-        return "小猫";
+        return QStringLiteral("小猫");
     case PetType::Dog:
-        return "小狗";
+        return QStringLiteral("小狗");
     case PetType::Rabbit:
-        return "兔子";
+        return QStringLiteral("兔子");
     default:
-        return "未知";
+        return QStringLiteral("未知");
     }
 }
 
@@ -64,13 +68,13 @@ QString Pet::getEmoji() const
 {
     switch (m_type) {
     case PetType::Cat:
-        return "🐱";
+        return QStringLiteral("🐱");
     case PetType::Dog:
-        return "🐶";
+        return QStringLiteral("🐶");
     case PetType::Rabbit:
-        return "🐰";
+        return QStringLiteral("🐰");
     default:
-        return "🐾";
+        return QStringLiteral("🐾");
     }
 }
 
@@ -146,11 +150,11 @@ void Pet::setExperience(int experience)
 void Pet::feed()
 {
     if (m_energy < 10) {
-        emit message("宠物太累了，让它先休息一下吧！");
+        emit message(QStringLiteral("宠物太累了，让它先休息一下吧！"));
         return;
     }
     if (m_hunger >= 100) {
-        emit message("宠物已经吃饱啦，不需要再喂了！");
+        emit message(QStringLiteral("宠物已经吃饱啦，不需要再喂了！"));
         return;
     }
 
@@ -159,17 +163,17 @@ void Pet::feed()
     setEnergy(m_energy - 10);
     setExperience(m_experience + 5);
 
-    emit message("宠物吃饱啦！喵呜~ 😋");
+    emit message(QStringLiteral("宠物吃饱啦！喵呜~ 😋"));
 }
 
 void Pet::bath()
 {
     if (m_energy < 10) {
-        emit message("宠物太累了，让它先休息一下吧！");
+        emit message(QStringLiteral("宠物太累了，让它先休息一下吧！"));
         return;
     }
     if (m_cleanliness >= 100) {
-        emit message("宠物已经很干净了，不需要再洗澡了！");
+        emit message(QStringLiteral("宠物已经很干净了，不需要再洗澡了！"));
         return;
     }
 
@@ -178,13 +182,13 @@ void Pet::bath()
     setEnergy(m_energy - 15);
     setExperience(m_experience + 5);
 
-    emit message("宠物洗得干干净净！🛁");
+    emit message(QStringLiteral("宠物洗得干干净净！🛁"));
 }
 
 void Pet::play()
 {
     if (m_energy < 20) {
-        emit message("宠物太累了，让它先休息一下吧！");
+        emit message(QStringLiteral("宠物太累了，让它先休息一下吧！"));
         return;
     }
 
@@ -194,20 +198,20 @@ void Pet::play()
     setEnergy(m_energy - 25);
     setExperience(m_experience + 10);
 
-    emit message("宠物玩得很开心！🎉");
+    emit message(QStringLiteral("宠物玩得很开心！🎉"));
 }
 
 void Pet::sleep()
 {
     if (m_energy >= 100) {
-        emit message("宠物已经休息好了，精力充沛！");
+        emit message(QStringLiteral("宠物已经休息好了，精力充沛！"));
         return;
     }
 
     setEnergy(m_energy + 50);
     setHappiness(m_happiness + 5);
 
-    emit message("宠物美美地睡了一觉，恢复了体力！😴");
+    emit message(QStringLiteral("宠物美美地睡了一觉，恢复了体力！😴"));
 }
 
 bool Pet::loadFromFile(const QString &filePath)

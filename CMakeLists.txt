@@ -30,4 +30,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE Qt5::Core Qt5::Widgets)
 
 if(WIN32)
     set_target_properties(${PROJECT_NAME} PROPERTIES WIN32_EXECUTABLE TRUE)
+    
+    if(MSVC)
+        target_compile_options(${PROJECT_NAME} PRIVATE "/utf-8")
+    endif()
 endif()

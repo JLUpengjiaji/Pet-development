@@ -1,3 +1,7 @@
+#if _MSC_VER
+#pragma execution_character_set("utf-8")
+#endif
+
 #include "MainWindow.h"
 #include <QStandardPaths>
 #include <QDir>
@@ -43,7 +47,7 @@ void MainWindow::onStartNewPet()
 {
     QString petName = m_startWidget->getPetName();
     if (petName.isEmpty()) {
-        QMessageBox::warning(this, "提示", "请输入宠物名字！");
+        QMessageBox::warning(this, QStringLiteral("提示"), QStringLiteral("请输入宠物名字！"));
         return;
     }
 
@@ -76,7 +80,7 @@ void MainWindow::onStartNewPet()
 
     m_pet->startStatusDecay();
 
-    QMessageBox::information(this, "恭喜！", QString("🎉 恭喜您成功领养了一只%s！\n名字：%s").arg(m_pet->getTypeString(), petName));
+    QMessageBox::information(this, QStringLiteral("恭喜！"), QStringLiteral("🎉 恭喜您成功领养了一只%1！\n名字：%2").arg(m_pet->getTypeString(), petName));
 }
 
 void MainWindow::onContinueWithPet()
@@ -94,7 +98,7 @@ void MainWindow::onContinueWithPet()
         m_stackedWidget->setCurrentWidget(m_mainWidget);
         m_pet->startStatusDecay();
     } else {
-        QMessageBox::critical(this, "错误", "无法加载存档数据！");
+        QMessageBox::critical(this, QStringLiteral("错误"), QStringLiteral("无法加载存档数据！"));
         delete m_pet;
         m_pet = nullptr;
     }
@@ -116,7 +120,7 @@ void MainWindow::onBackToStart()
 
 void MainWindow::setupUI()
 {
-    setWindowTitle("云养宠物");
+    setWindowTitle(QStringLiteral("云养宠物"));
     setMinimumSize(600, 700);
 
     QPalette pal = palette();
@@ -163,6 +167,6 @@ void MainWindow::savePetData()
 
     QString savePath = getSaveFilePath();
     if (!m_pet->saveToFile(savePath)) {
-        QMessageBox::warning(this, "警告", "无法保存宠物数据！");
+        QMessageBox::warning(this, QStringLiteral("警告"), QStringLiteral("无法保存宠物数据！"));
     }
 }
